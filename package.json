@@ -4,6 +4,7 @@
   "private": true,
   "description": "RoadGlas website (static pages, CMS editing in the browser)",
   "scripts": {
+    "dev": "npx --yes serve -l 5180 .",
     "dist": "node tools/build-dist.js"
   }
 }
