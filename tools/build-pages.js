@@ -284,7 +284,9 @@ function page(file, title, desc, bodyHtml, defaults, bodyClass, extraHead) {
   bodyHtml = withFooter(bodyHtml);
   // top bar (phone + address): one text for all pages; "g-" keys are stored with the home page and shown everywhere (js/cms.js)
   bodyHtml = bodyHtml.replace(/(<div class="rg-3"><span)(>[^<]*<\/span><\/div>\s*<span)(>[^<]*<\/span>)/, '$1 data-cms="g-topbar-phone" data-cms-type="text"$2 data-cms="g-topbar-address" data-cms-type="text"$3');
-  bodyHtml = bodyHtml.replace(/<img([^>]*?)class="rg-7">/, '<img$1class="rg-7" data-cms="site-logo" data-cms-type="image">');   // header logo: the backend's global key
+  bodyHtml = bodyHtml.replace(/<img([^>]*?)class="rg-7">/, '<img$1class="rg-7" data-cms="site-logo" data-cms-type="image">');
+  // header logo: the full RoadGlas logo (shield + wordmark) as one image; no separate text beside it
+  bodyHtml = bodyHtml.replace(/(<img[^>]*?)src="images\/img_p0_3\.(?:jpg|webp)"([^>]*class="rg-7")/, '$1src="images/logo-full.webp"$2').replace(/(class="rg-7"[^>]*>)<span class="rg-8">ROAD<span class="rg-9">GLAS<\/span><sup class="rg-10">®<\/sup><\/span>/, '$1');   // header logo: the backend's global key
   // the product-type tabs ("PM · Type I") are editable texts too: data-edit-label lets the tagger key a tab button (it normally skips tabs)
   bodyHtml = bodyHtml.replace(/<button data-set=(["'])\{(?:&quot;|")ty(?:&quot;|"):\d+\}\1/g, m => m + ' data-edit-label="1"');
   const tagged = tagPage(bodyHtml, bodyClass, registry); bodyHtml = tagged.html; tagStats[file] = tagged.tagged + (tagged.created ? ' (' + tagged.created + ' new keys)' : '');
